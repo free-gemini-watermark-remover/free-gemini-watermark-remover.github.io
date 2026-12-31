@@ -30,3 +30,31 @@
 
 /* Keep the optional backup action hidden until an MP4 conversion fails. */
 #cancelExport[hidden]{display:none!important}
+
+/* V10: animated Auto Hide action and its full-screen working state only. */
+.ai-hide-btn{position:relative;isolation:isolate;overflow:hidden;gap:8px;justify-content:center;background:linear-gradient(120deg,#393092,#6c50d5 58%,#5145b5)!important;border-color:#5c4cc2!important;color:#fff!important;box-shadow:0 5px 16px #5145b530}
+.ai-hide-btn::after{content:"";position:absolute;z-index:-1;inset:-30% -55%;background:linear-gradient(110deg,transparent 39%,#fff4 49%,transparent 60%);transform:translateX(-64%);animation:ai-button-shine 3.15s ease-in-out infinite;pointer-events:none}
+.ai-spark{display:inline-block;font-size:1.22em;line-height:1;animation:ai-spark-glow 2.6s ease-in-out infinite;transform-origin:center}
+.ai-hide-btn:hover:not(:disabled){filter:brightness(1.07);box-shadow:0 8px 22px #5145b54d}
+.ai-hide-btn:disabled::after,.ai-hide-btn:disabled .ai-spark{animation:none}
+@keyframes ai-button-shine{0%,38%{transform:translateX(-64%)}72%,100%{transform:translateX(64%)}}
+@keyframes ai-spark-glow{0%,100%{transform:scale(1) rotate(0deg);opacity:.95}50%{transform:scale(1.18) rotate(15deg);opacity:1}}
+body.ai-modal-open{overflow:hidden}
+.ai-working-overlay[hidden]{display:none!important}
+.ai-working-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 40%,#332a72b0,#0c1020ed 78%);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);outline:none;animation:ai-overlay-in .16s ease-out both}
+.ai-working-card{width:min(100%,410px);border:1px solid #c8b8ff36;border-radius:27px;background:linear-gradient(145deg,#28244c,#181b34);box-shadow:0 30px 100px #05102b88,inset 0 1px 0 #ded8ff20;display:flex;flex-direction:column;align-items:center;text-align:center;padding:35px 26px 28px;font-family:inherit}
+.ai-orbit{position:relative;width:100px;height:100px;display:grid;place-items:center;margin-bottom:24px;isolation:isolate}
+.ai-orbit::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#8b70ff38;filter:blur(14px);animation:ai-orbit-pulse 1.8s ease-in-out infinite}
+.ai-orbit-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#5544a822 0%,#6956c659 45%,#c9a9ff 75%,#f1e6ff 89%,#5544a822 100%);mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:ai-orbit-spin 1.2s linear infinite}
+.ai-orbit-core{display:grid;place-items:center;width:66px;height:66px;border-radius:21px;background:linear-gradient(145deg,#7762d8,#4834a4);border:1px solid #ddcfff60;box-shadow:0 0 30px #9674ff44;font-size:38px;line-height:1;color:#fff;animation:ai-orbit-pulse 1.8s ease-in-out infinite}
+.ai-working-card h2{font-size:clamp(1.65rem,6vw,2.15rem);line-height:1.15;letter-spacing:-.035em;color:#fff;margin:0 0 10px;font-weight:800}
+.ai-working-card p{font-size:.96rem;line-height:1.5;color:#c9c7e7;margin:0;max-width:310px}
+.ai-working-track{width:100%;height:5px;margin:26px 0 17px;background:#ada4ec23;border-radius:999px;overflow:hidden}
+.ai-working-track span{display:block;width:42%;height:100%;border-radius:999px;background:linear-gradient(90deg,#8264f1,#d6c5ff,#f1e7ff);box-shadow:0 0 12px #c3a7ff99;animation:ai-progress-sweep 1.4s ease-in-out infinite}
+.ai-working-card p.ai-working-note{font-size:.76rem;color:#aaa8ce}
+@keyframes ai-overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes ai-orbit-spin{to{transform:rotate(360deg)}}
+@keyframes ai-orbit-pulse{0%,100%{transform:scale(.96)}50%{transform:scale(1.04)}}
+@keyframes ai-progress-sweep{0%{transform:translateX(-100%)}100%{transform:translateX(339%)}}
+@media(max-width:480px){.ai-working-overlay{padding:18px}.ai-working-card{padding:30px 20px 24px;border-radius:22px}.ai-orbit{width:88px;height:88px}.ai-orbit-core{width:58px;height:58px;font-size:32px}}
+@media(prefers-reduced-motion:reduce){.ai-hide-btn::after,.ai-spark,.ai-working-overlay,.ai-orbit::before,.ai-orbit-ring,.ai-orbit-core,.ai-working-track span{animation:none}.ai-working-track span{transform:translateX(65%)}}

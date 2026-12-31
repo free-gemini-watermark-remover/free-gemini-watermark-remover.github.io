@@ -17,7 +17,7 @@
 <meta property="og:description" content="Clean small visible corner marks, preview your edits, and export directly from your browser.">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Gemini Watermark Remover","applicationCategory":"MultimediaApplication","url":"https://free-gemini-watermark-remover.github.io/","operatingSystem":"Web browser","description":"A free browser-based editor for estimated removal of small visible corner marks from images and videos users are authorized to edit.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<link rel="stylesheet" href="style.css?v=10-fast-hd">
+<link rel="stylesheet" href="style.css?v=10-ai-loader">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:image" content="https://free-gemini-watermark-remover.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 <header class="top"><nav class="wrap nav" aria-label="Main navigation"><a href="#top" class="brand"><img src="logo.svg" width="44" height="44" alt=""><span>Gemini Watermark<small>FREE ONLINE REMOVER</small></span></a><div class="links"><a href="#editor">Editor</a><a href="#how">How it works</a><a href="#formats">Formats</a><a href="#models">Models</a><a href="#faq">FAQ</a></div><a class="nav-action" href="#editor">Open editor</a></nav></header>
@@ -49,19 +49,19 @@
 <div class="field hidden" id="opacityField"><label for="opacity">Reference logo opacity <output id="opacityOut">50%</output></label><input id="opacity" type="range" min="5" max="90" value="50"></div>
 <div class="field"><label for="maskSoftness">Outline softness <output id="softnessOut">0.7 px</output></label><input id="maskSoftness" type="range" min="0" max="2.5" step=".1" value=".7"><p class="hint">Adjust fine edges if a faint outline remains.</p></div>
 <div class="field"><label for="strength">Blend strength <output id="strengthOut">100%</output></label><input id="strength" type="range" min="10" max="100" value="100"></div>
-<div class="actions"><button class="btn wide" id="detect">✳ Auto Select Logo</button><button class="btn wide" id="reset">↺ Reset</button></div><div class="hide-tool"><button class="btn primary hide-primary wide" id="hideSelected">✳ Auto Hide Logo</button><button class="btn wide" id="faintSelected">Clean faint outline</button><small>Logo-only protection. Removes faint outlines with edge-aware correction. Procedural logo mask and per-frame gain. No changes outside the blue selection.</small></div>
+<div class="actions"><button class="btn wide" id="reset">↺ Reset</button></div><div class="hide-tool"><button class="btn primary hide-primary wide ai-hide-btn" id="hideSelected"><span class="ai-spark" aria-hidden="true">✦</span> Auto Hide By AI</button><button class="btn wide" id="faintSelected">Clean faint outline</button><small>Logo-only protection. Removes faint outlines with edge-aware correction. Procedural logo mask and per-frame gain. No changes outside the blue selection.</small></div>
 <p class="hint">Auto locate estimates a bright corner sparkle. Auto Gain automatically adjusts the estimated transparency. Review the zoomed area and fine-tune the gain if needed.</p>
 <div class="note">For media you own or have permission to edit. Visible corner marks only.</div>
 </aside></div>
 <div class="flow-actions">
 <button class="btn stage-action action-empty" id="trySample">Try a sample image</button>
-<button class="btn primary stage-action action-loaded" id="autoClean">✳ Auto Select Logo</button>
-<button class="btn stage-action action-loaded" id="manualAdjust">Adjust manually</button><button class="btn stage-action action-loaded" id="hideLoaded">✳ Auto Hide Logo</button>
+<button class="btn primary stage-action action-loaded ai-hide-btn" id="hideLoaded"><span class="ai-spark" aria-hidden="true">✦</span> Auto Hide By AI</button>
+<button class="btn stage-action action-loaded" id="manualAdjust">Adjust manually</button>
 <button class="btn stage-action action-adjust" id="backUpload">← Back to preview</button>
 <button class="btn primary stage-action action-adjust" id="applyClean">Apply selected cleanup →</button>
 <button class="btn primary stage-action action-result" id="download">↓ Download PNG</button>
 <button class="btn stage-action action-result" id="cancelExport" hidden>Cancel export</button>
-<button class="btn stage-action action-result" id="editAgain">Adjust again</button><button class="btn stage-action action-result" id="hideResult">✳ Auto Hide Logo</button><button class="btn stage-action action-result" id="faintResult">Clean faint outline</button>
+<button class="btn stage-action action-result" id="editAgain">Adjust again</button><button class="btn primary stage-action action-result ai-hide-btn" id="hideResult"><span class="ai-spark" aria-hidden="true">✦</span> Auto Hide By AI</button><button class="btn stage-action action-result" id="faintResult">Clean faint outline</button>
 <button class="btn stage-action action-result" id="startOver">＋ Start over</button>
 <div class="progress" id="progress" role="progressbar" aria-label="Video export progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
 </div>
@@ -81,7 +81,7 @@
 <section class="section" id="faq"><div class="faq"><div><div class="eyebrow">Questions &amp; answers</div><h2>Frequently asked questions</h2><p>Everything you need to know before you start editing.</p></div><div class="accordion">
 <details open><summary>Is the Gemini watermark remover free?</summary><p>Yes. The editor runs locally in a compatible browser with no registration or paid API.</p></details>
 <details><summary>How does automatic location work?</summary><p>It looks near the chosen corner for a bright sparkle-like shape. If the estimate is inaccurate, drag a tight box on the original preview.</p></details>
-<details><summary>What does Auto Hide Logo do?</summary><p>It selects an estimated visible mark or uses your manual box, corrects pixels only within a small sparkle-shaped footprint and leaves media outside the selected box unchanged. Results depend on the background and the accuracy of the selection. Adjust the blue box if a mark remains.</p></details><details><summary>What does Auto Gain do?</summary><p>Auto Gain samples pixels around the selected bright sparkle, estimates how much white overlay has been blended into the picture, and adjusts the gain multiplier. Clean faint outline also softens the procedural mask edge. If the mark appears opaque or the estimate is uncertain, the editor can use localized logo-only repair. In a video, automatic gain and outline correction are re-estimated per frame while the selected position stays fixed. Review the zoomed result and use the manual gain slider if needed.</p></details><details><summary>Can I clean Nano Banana images or Veo videos?</summary><p>You can edit compatible files produced by those tools when you have permission. The editor supports visible marks with a fixed position. Results vary with the underlying detail.</p></details>
+<details><summary>What does Auto Hide By AI do?</summary><p>It selects an estimated visible mark or uses your manual box, corrects pixels only within a small sparkle-shaped footprint and leaves media outside the selected box unchanged. Results depend on the background and the accuracy of the selection. Adjust the blue box if a mark remains.</p></details><details><summary>What does Auto Gain do?</summary><p>Auto Gain samples pixels around the selected bright sparkle, estimates how much white overlay has been blended into the picture, and adjusts the gain multiplier. Clean faint outline also softens the procedural mask edge. If the mark appears opaque or the estimate is uncertain, the editor can use localized logo-only repair. In a video, automatic gain and outline correction are re-estimated per frame while the selected position stays fixed. Review the zoomed result and use the manual gain slider if needed.</p></details><details><summary>Can I clean Nano Banana images or Veo videos?</summary><p>You can edit compatible files produced by those tools when you have permission. The editor supports visible marks with a fixed position. Results vary with the underlying detail.</p></details>
 <details><summary>Do my images or videos leave my device?</summary><p>No. The file is processed directly inside this page using browser APIs. The editor does not send the chosen media to a server.</p></details>
 <details><summary>Will it preserve the original resolution?</summary><p>Image output keeps the original pixel dimensions. Video exports use 1920 × 1080 landscape, 1080 × 1920 portrait or 1080 × 1080 square at 30 FPS, maintaining the original aspect ratio with padding when needed. Upscaling does not recover absent source detail.</p></details>
 <details><summary>Why does a cleaned area look soft?</summary><p>The tool estimates colors using neighboring pixels. It works best on smooth backgrounds and may soften detailed elements like hair, text or patterns.</p></details>
@@ -91,7 +91,16 @@
 <footer class="footer"><a href="#top">✳ Free online image &amp; video editor</a><span>Independent tool · Not affiliated with Google.</span><a href="#editor">Back to editor ↑</a><nav class="footer-legal" aria-label="Information pages"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy</a><a href="terms-of-service.html">Terms</a><a href="disclaimer.html">Disclaimer</a></nav></footer>
 </main>
 <video id="video" class="hidden" playsinline preload="auto"></video>
+<div class="ai-working-overlay" id="aiWorkingOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="aiWorkingTitle" aria-describedby="aiWorkingDescription" tabindex="-1">
+ <div class="ai-working-card">
+  <div class="ai-orbit" aria-hidden="true"><span class="ai-orbit-ring"></span><span class="ai-orbit-core">✦</span></div>
+  <h2 id="aiWorkingTitle">Working…</h2>
+  <p id="aiWorkingDescription">Please wait while we clean the selected logo.</p>
+  <div class="ai-working-track" aria-hidden="true"><span></span></div>
+  <p class="ai-working-note">Your media stays on your device.</p>
+ </div>
+</div>
 <script src="video-export-worker.js?v=10-fast-hd"></script>
-<script src="main.js?v=10-fast-hd"></script>
+<script src="main.js?v=10-ai-loader"></script>
 </body>
 </html>
