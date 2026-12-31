@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://free-gemini-watermark-remover.github.io/sitemap.xml
